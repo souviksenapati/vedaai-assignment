@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --orange: #f4622a;
+  --orange-light: #fde8de;
+  --orange-dark: #d94e1f;
+  --bg: #e8e8e8;
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --border: #e5e7eb;
+  --border-dashed: #d1d5db;
+  --success: #22c55e;
+  --success-bg: #dcfce7;
+  --warning: #f59e0b;
+  --warning-bg: #fef3c7;
+  --error: #ef4444;
+  --error-bg: #fee2e2;
+  --highlight-orange: rgba(244, 98, 42, 0.25);
+  --highlight-orange-border: #f4622a;
+  --highlight-green: rgba(34, 197, 94, 0.15);
+  --highlight-green-border: #22c55e;
+  --font-inter: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-inter), sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Utility classes */
+.font-inter {
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* Upload zone drag-over state */
+.upload-zone-active {
+  border-color: var(--orange) !important;
+  background-color: var(--orange-light) !important;
+}
+
+/* Question highlight pulse */
+@keyframes highlight-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(244, 98, 42, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(244, 98, 42, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 98, 42, 0); }
+}
+
+.highlight-pulse {
+  animation: highlight-pulse 1s ease-out;
+}
+
+/* Loading sparkle animation */
+@keyframes sparkle-float {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 1; }
+  50% { transform: translateY(-12px) scale(1.1); opacity: 0.8; }
+}
+
+@keyframes sparkle-float-delayed {
+  0%, 100% { transform: translateY(0px) scale(0.6); opacity: 0.7; }
+  50% { transform: translateY(-8px) scale(0.75); opacity: 0.5; }
+}
+
+@keyframes sparkle-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sparkle-main {
+  animation: sparkle-float 2s ease-in-out infinite;
+}
+
+.sparkle-small-tl {
+  animation: sparkle-float-delayed 2s ease-in-out infinite 0.3s;
+}
+
+.sparkle-small-br {
+  animation: sparkle-float-delayed 2s ease-in-out infinite 0.6s;
+}
+
+.sparkle-tiny {
+  animation: sparkle-float-delayed 1.5s ease-in-out infinite 0.9s;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out forwards;
+}
+
+/* PDF highlight overlay */
+.answer-highlight {
+  position: absolute;
+  border-radius: 3px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.answer-highlight.active {
+  border: 2.5px solid var(--highlight-orange-border);
+  background-color: var(--highlight-orange);
+}
+
+.answer-highlight.inactive {
+  border: 2px solid var(--highlight-green-border);
+  background-color: var(--highlight-green);
+}
+
+/* Score badge colors */
+.score-full {
+  color: #16a34a;
+  background: #dcfce7;
+}
+
+.score-partial {
+  color: #d97706;
+  background: #fef3c7;
+}
+
+.score-zero {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+/* Sidebar nav item active */
+.nav-item-active {
+  background: #f3f4f6;
+  font-weight: 500;
+}
+
+/* Transition utilities */
+.transition-all-200 {
+  transition: all 0.2s ease;
+}
