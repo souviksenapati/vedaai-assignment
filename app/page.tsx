@@ -83,11 +83,13 @@ export default function UploadPage() {
   return (
     <div className="flex h-screen bg-gray-200 overflow-hidden">
       {/* Sidebar */}
-      <Sidebar
-        collapsed={sidebarCollapsed}
-        onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
-        activeItem="exams"
-      />
+      <div className="hidden md:flex flex-shrink-0">
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
+          activeItem="exams"
+        />
+      </div>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
@@ -127,10 +129,10 @@ export default function UploadPage() {
         <main className="flex-1 flex items-center justify-center p-6 overflow-auto">
           <div className="w-full max-w-2xl">
             {/* Card */}
-            <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-8">
+            <div className="bg-white rounded-3xl shadow-sm border border-gray-200 p-5 md:p-8">
               {/* Heading */}
-              <div className="text-center mb-8">
-                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+              <div className="text-center mb-6 md:mb-8">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-2">
                   Upload{' '}
                   <span style={{ color: '#f4622a' }}>
                     Question Paper &amp; Answer Sheets
